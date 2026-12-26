@@ -36,6 +36,11 @@ body {
   margin: 0;
 }
 
+::selection {
+  color: var(--accent);
+  background-color: #000;
+}
+
 a {
   color: inherit;
   text-decoration: none;
