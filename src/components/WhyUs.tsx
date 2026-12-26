@@ -1,3 +1,4 @@
+import AsciiWaves from './AsciiWaves'
 import './WhyUs.css'
 
 function WhyUs() {
@@ -35,6 +36,15 @@ function WhyUs() {
           </h3>
         </li>
 
+        <li className="bento-result">
+          <AsciiWaves />
+          <p className="bento-label">Sample project</p>
+          <h3>
+            Class sign-up went from <s>5 steps</s> to <strong>3 steps</strong>
+          </h3>
+          <p>One screen for dates, seats and payment</p>
+        </li>
+
         <li className="bento-roi">
           <div className="support-calendar ascii-panel" aria-hidden="true">
             <div>
@@ -45,19 +55,6 @@ function WhyUs() {
             <span className="bento-figure">2 weeks</span> of launch support
           </h3>
           <p>We check how visitors use the site and fix issues as they come up.</p>
-        </li>
-
-        <li className="bento-result">
-          <p className="bento-label">Sample project</p>
-          <div className="booking-steps" aria-hidden="true">
-            <span>Date</span>
-            <span>Seats</span>
-            <span>Pay</span>
-          </div>
-          <h3>
-            Class sign-up went from <s>5 steps</s> to <strong>3 steps</strong>
-          </h3>
-          <p>One screen for dates, seats and payment</p>
         </li>
 
         <li className="bento-own">

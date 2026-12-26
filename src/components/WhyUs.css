@@ -109,8 +109,22 @@
   min-height: 210px;
 }
 
+.bento > .bento-result {
+  min-height: 280px;
+  background: linear-gradient(150deg, #fff, #ffefe6 45%, white 86%);
+}
+
+.bento-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(black 38%, rgb(0 0 0 / 0.1) 53%, transparent);
+}
+
 .bento-result .bento-label {
-  margin: 0;
+  margin: 0 0 auto;
   font-size: 0.8125rem;
 }
 
@@ -172,8 +186,7 @@
 }
 
 .sprint-days span,
-.support-calendar > div,
-.booking-steps span {
+.support-calendar > div {
   background: white;
   box-shadow: 0 0 0 1px rgb(11 11 12 / 0.05), 0 8px 22px -10px rgb(55 33 21 / 0.22);
 }
@@ -202,8 +215,7 @@
   border-bottom: 1px dashed #ed956c;
 }
 
-.sprint-days span:last-child,
-.booking-steps span:last-child {
+.sprint-days span:last-child {
   background: var(--ink);
   color: white;
 }
@@ -282,37 +294,6 @@
   color: #a83400;
 }
 
-.booking-steps {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-block: auto;
-  padding-block: 20px;
-}
-
-.booking-steps span {
-  position: relative;
-  flex: 1;
-  max-width: 66px;
-  padding: 9px 0;
-  text-align: center;
-  border-radius: 10px;
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-.booking-steps span + span {
-  margin-left: 18px;
-}
-
-.booking-steps span + span::before {
-  content: '→';
-  position: absolute;
-  right: 100%;
-  width: 18px;
-  color: var(--accent);
-}
-
 /* Everything a step smaller below the four-column layout. */
 @media (max-width: 859.98px) {
   .bento {
@@ -328,6 +309,10 @@
 
   .bento > .bento-saved {
     min-height: 150px;
+  }
+
+  .bento-waves {
+    mask-image: linear-gradient(black 46%, rgb(0 0 0 / 0.1) 62%, transparent);
   }
 
   .bento h3 {
@@ -414,7 +399,7 @@
     grid-template-rows: minmax(220px, auto) minmax(370px, auto);
     grid-template-areas:
       'speed speed price saved'
-      'roi result own own';
+      'result roi own own';
     margin-top: 52px;
   }
 
