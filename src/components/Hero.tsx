@@ -38,7 +38,7 @@ function Hero() {
           We design storefronts, dashboards and booking tools that make everyday tasks easier for your team and your customers.
         </p>
         <div className={`hero-actions ${reveal}`} style={delay(560)}>
-          <a className="button button-primary" href="#contact">
+          <a className="button button-primary" href="#models">
             Get started
           </a>
           <a className="button button-secondary" href="#work">

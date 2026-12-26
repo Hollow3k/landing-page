@@ -19,7 +19,7 @@ function Navbar() {
           ))}
         </ul>
       </nav>
-      <a className="button button-primary navbar-cta" href="#contact">
+      <a className="button button-primary navbar-cta" href="#models">
         Get started
       </a>
     </header>
