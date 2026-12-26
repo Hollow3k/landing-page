@@ -1,0 +1,444 @@
+.why {
+  scroll-margin-top: 80px;
+  padding: 0 24px var(--section-gap);
+  text-align: center;
+}
+
+.why h2 {
+  margin: 0;
+  font-size: clamp(1.625rem, 3.6vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* ---------- Grid ---------- */
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'speed speed'
+    'saved roi'
+    'price price'
+    'result result'
+    'own own';
+  gap: 12px;
+  max-width: var(--column);
+  margin: 40px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.bento-speed { grid-area: speed; }
+.bento-price { grid-area: price; }
+.bento-saved { grid-area: saved; }
+.bento-roi { grid-area: roi; }
+.bento-result { grid-area: result; }
+.bento-own { grid-area: own; }
+
+/* ---------- Cards ---------- */
+
+.bento > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  --pad: 22px;
+  --inset: calc(8px - var(--pad));
+  padding: var(--pad);
+  border-radius: 24px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgb(24 24 27 / 0.08), 0 18px 40px -20px rgb(24 24 27 / 0.16);
+}
+
+.bento .ascii-panel {
+  margin: var(--inset) var(--inset) 20px;
+  border-radius: 16px;
+}
+
+.bento h3 {
+  position: relative;
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.bento p {
+  position: relative;
+  max-width: 44ch;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.bento-speed h3 {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+/* ---------- Figures ---------- */
+
+.bento-saved h3,
+.bento-roi h3 {
+  font-size: 1rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.bento-figure {
+  font-weight: 550;
+  display: block;
+  margin-bottom: 8px;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.bento > .bento-saved {
+  min-height: 210px;
+}
+
+.bento-result .bento-label {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.bento-result s {
+  color: var(--muted);
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+
+.bento-result strong {
+  color: #d94005;
+  white-space: nowrap;
+  font-weight: inherit;
+}
+
+/* ---------- Shipped work ---------- */
+
+.bento-work {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  background: radial-gradient(80% 90% at 50% 0%, #ffd3bd, transparent);
+}
+
+.bento-work img {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  width: 62%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 18px 36px -14px rgb(60 20 0 / 0.4);
+  transform: translateX(-50%);
+}
+
+.bento-work img:nth-child(1) {
+  top: 58px;
+  width: 52%;
+  transform: translateX(-98%) rotate(-7deg);
+}
+
+.bento-work img:nth-child(2) {
+  top: 58px;
+  width: 52%;
+  transform: translateX(-2%) rotate(7deg);
+}
+
+/* Card illustrations */
+
+.sprint-days,
+.support-calendar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 95px;
+}
+
+.sprint-days span,
+.support-calendar > div,
+.booking-steps span {
+  background: white;
+  box-shadow: 0 0 0 1px rgb(11 11 12 / 0.05), 0 8px 22px -10px rgb(55 33 21 / 0.22);
+}
+
+.sprint-days span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 13%;
+  max-width: 47px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.sprint-days span + span {
+  margin-left: 5%;
+}
+
+.sprint-days span + span::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  width: 52%;
+  border-bottom: 1px dashed #ed956c;
+}
+
+.sprint-days span:last-child,
+.booking-steps span:last-child {
+  background: var(--ink);
+  color: white;
+}
+
+.milestones {
+  display: grid;
+  gap: 8px;
+  margin-block: auto;
+  padding: 0 0 18px;
+  font-size: 0.8125rem;
+}
+
+.milestones span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.milestones span::before {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffe4d7;
+  color: #b33400;
+}
+
+.milestones span:last-child::before {
+  content: '';
+  background: white;
+  border: 1px dashed #b8b8bc;
+}
+
+.step-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 5%;
+  height: 66px;
+  margin: auto 0 20px;
+}
+
+.step-chart i {
+  flex: 1;
+  height: 100%;
+  border-radius: 6px;
+  background: #ff713b;
+}
+
+.step-chart i:nth-child(2) { height: 85%; }
+.step-chart i:nth-child(3) { height: 70%; }
+.step-chart i:nth-child(4) { height: 55%; background: #ffe1d1; }
+.step-chart i:nth-child(5) { height: 40%; background: #ffe1d1; }
+
+.support-calendar > div {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 85%;
+  padding: 10px 6px;
+  border-radius: 12px;
+  row-gap: 6px;
+  font-size: 0.75rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.support-calendar span {
+  padding-block: 4px;
+}
+
+.support-calendar span:nth-child(7n + 1),
+.support-calendar span:nth-child(7n) {
+  border-radius: 50%;
+  background: #ffe2d5;
+  color: #a83400;
+}
+
+.booking-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: auto;
+  padding-block: 20px;
+}
+
+.booking-steps span {
+  position: relative;
+  flex: 1;
+  max-width: 66px;
+  padding: 9px 0;
+  text-align: center;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.booking-steps span + span {
+  margin-left: 18px;
+}
+
+.booking-steps span + span::before {
+  content: '→';
+  position: absolute;
+  right: 100%;
+  width: 18px;
+  color: var(--accent);
+}
+
+/* Everything a step smaller below the four-column layout. */
+@media (max-width: 859.98px) {
+  .bento {
+    gap: 10px;
+    max-width: 600px;
+    margin-top: 24px;
+  }
+
+  .bento > li {
+    --pad: 18px;
+    border-radius: 20px;
+  }
+
+  .bento > .bento-saved {
+    min-height: 150px;
+  }
+
+  .bento h3 {
+    font-size: 1.125rem;
+  }
+
+  .bento .bento-speed h3 {
+    font-size: 1.25rem;
+  }
+
+  .bento .bento-saved h3,
+  .bento .bento-roi h3 {
+    font-size: 0.875rem;
+  }
+
+  .bento p {
+    margin-top: 6px;
+    font-size: 0.875rem;
+  }
+
+  .milestones {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    max-width: 320px;
+    font-size: 0.75rem;
+  }
+
+  .milestones span {
+    gap: 4px;
+  }
+
+  .step-chart {
+    height: 48px;
+  }
+}
+
+@media (max-width: 519.98px) {
+  .bento .support-calendar {
+    min-height: 58px;
+    margin-bottom: 12px;
+  }
+
+  .support-calendar > div {
+    padding: 6px 4px;
+    row-gap: 3px;
+    font-size: 0;
+  }
+
+  .support-calendar span {
+    margin: 1px;
+    padding: 0;
+    aspect-ratio: 1;
+    background: #e4e4e6;
+    border-radius: 50%;
+  }
+
+  .support-calendar span:nth-child(7n + 1),
+  .support-calendar span:nth-child(7n) {
+    background: var(--accent);
+  }
+
+  .bento-work {
+    height: 160px;
+  }
+
+  .bento-work img {
+    top: 20px;
+  }
+
+  .bento-work img:nth-child(1),
+  .bento-work img:nth-child(2) {
+    top: 36px;
+  }
+
+  .bento-roi p {
+    display: none;
+  }
+}
+
+@media (min-width: 860px) {
+  .bento {
+    grid-template-columns: 1.1fr 1.1fr 1fr 1fr;
+    grid-template-rows: minmax(220px, auto) minmax(370px, auto);
+    grid-template-areas:
+      'speed speed price saved'
+      'roi result own own';
+    margin-top: 52px;
+  }
+
+  .bento-result h3 {
+    text-wrap: pretty;
+  }
+
+  .bento-work {
+    flex: 1;
+    height: auto;
+    min-height: 230px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sprint-days span,
+  .step-chart i,
+  .bento-work img {
+    transition: translate 0.4s ease;
+  }
+
+  .bento-speed:hover .sprint-days span:last-child,
+  .bento-saved:hover .step-chart i:nth-child(-n + 3),
+  .bento-own:hover .bento-work img:last-child {
+    translate: 0 -5px;
+  }
+}

@@ -1,0 +1,132 @@
+.brands {
+  padding: 0 24px var(--section-gap);
+  text-align: center;
+}
+
+.brands h2 {
+  margin: 0;
+  font-size: clamp(1.125rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.marquee {
+  max-width: 1120px;
+  margin: 36px auto 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* The gap is also added after the last item, so both copies are the same
+   width and a shift of exactly half the track lands on the start. */
+.marquee-row {
+  --gap: clamp(44px, 6vw, 72px);
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gap);
+  height: 88px;
+  margin: 0;
+  padding: 0 var(--gap) 0 0;
+  list-style: none;
+}
+
+.marquee-row li {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--muted);
+  font-size: clamp(1.375rem, 2.6vw, 2rem);
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.marquee-row svg {
+  width: 1.26em;
+  height: 1.26em;
+  fill: currentColor;
+}
+
+.wordmark-bold {
+  font-weight: 740;
+  letter-spacing: -0.055em;
+}
+
+.wordmark-serif {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.065em;
+}
+
+.wordmark-caps {
+  font-size: 0.67em;
+  font-weight: 660;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wordmark-italic {
+  font-weight: 780;
+  letter-spacing: -0.045em;
+  transform: skewX(-10deg);
+}
+
+.marquee-row li:hover {
+  color: var(--accent);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 720px) {
+  .marquee {
+    margin-top: 20px;
+  }
+
+  .marquee-row {
+    --gap: 36px;
+    height: 64px;
+  }
+}
+
+/* Without motion, show every brand at once instead of a cut-off row. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    width: auto;
+    animation: none;
+  }
+
+  .marquee-row {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: auto;
+    padding: 0;
+    row-gap: 28px;
+  }
+
+  .marquee-row[aria-hidden] {
+    display: none;
+  }
+}

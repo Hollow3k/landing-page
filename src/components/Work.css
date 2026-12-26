@@ -1,0 +1,313 @@
+.work {
+  /* Less the 8px of padding inside the last button. */
+  padding: 0 24px calc(var(--section-gap) - 8px);
+  scroll-margin-top: 80px;
+  text-align: center;
+}
+
+.work h2 {
+  margin: 0;
+  font-size: clamp(1.625rem, 3.6vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.work button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.work button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Project card ---------- */
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.05),
+    0 20px 40px -28px rgb(0 0 0 / 0.28);
+  text-align: left;
+}
+
+.work-media {
+  position: relative;
+  flex: none;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #f4f4f5;
+}
+
+.work-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.work-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 12px 12px;
+}
+
+.work-body h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.work-body p {
+  margin: 6px 0 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-tags li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f3f3f4;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ---------- One project at a time ---------- */
+
+/* Cancels the section's side padding, so cards swipe to the screen edge. */
+.work-player {
+  margin: 0 -24px;
+}
+
+/* A native sideways scroller, so a swipe follows the finger and snaps. Each
+   slide is as wide as the scroller; its padding leaves room for the shadow. */
+.work-stage {
+  --edge: 24px;
+  display: flex;
+  max-width: calc(380px + var(--edge) * 2);
+  margin: clamp(24px, 4vw, 44px) auto -44px;
+  padding: 2px 0 44px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--edge) calc(100% - var(--edge)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--edge) calc(100% - var(--edge)), transparent);
+}
+
+.work-stage::-webkit-scrollbar {
+  display: none;
+}
+
+.work-slide {
+  flex: 0 0 100%;
+  padding: 0 var(--edge);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@media (min-width: 680px) {
+  .work-stage {
+    max-width: calc(800px + var(--edge) * 2);
+  }
+
+  .work-stage .work-card {
+    flex-direction: row;
+    padding: 10px;
+    border-radius: 24px;
+  }
+
+  .work-stage .work-media {
+    width: 58%;
+    border-radius: 15px;
+  }
+
+  .work-stage .work-body {
+    padding: 22px 18px 18px 30px;
+  }
+
+  .work-stage .work-body h3 {
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+  }
+
+  .work-stage .work-body p {
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Controls ---------- */
+
+.work-controls {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.work-dots {
+  display: flex;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #efeff0;
+}
+
+.work-dots button {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 999px;
+}
+
+.work-dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #b4b4b9;
+  transition: width 0.3s;
+}
+
+[aria-current] > .work-dot {
+  width: 30px;
+}
+
+.work-dot i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.work-dot .is-timing {
+  animation: work-timer 3s linear;
+}
+
+.is-offscreen .is-timing {
+  animation-play-state: paused;
+}
+
+/* Hold while someone is looking closely. Touch screens keep a tapped element
+   hovered, so this is for a real pointer only. */
+@media (hover: hover) {
+  .work-stage:hover ~ .work-controls .is-timing {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes work-timer {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+.work .work-pause {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: #efeff0;
+}
+
+.work .work-toggle {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.work .work-toggle:hover {
+  color: var(--accent);
+}
+
+/* ---------- All projects ---------- */
+
+.work-all {
+  display: grid;
+  gap: 10px;
+  max-width: var(--column);
+  margin: clamp(24px, 4vw, 44px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Phones: slim rows, so nine projects stay a short scroll. */
+@media (max-width: 679.98px) {
+  .work-all .work-card {
+    flex-direction: row;
+    align-items: center;
+    border-radius: 16px;
+  }
+
+  .work-all .work-media {
+    width: 112px;
+    border-radius: 10px;
+  }
+
+  .work-all .work-body {
+    padding: 2px 6px 2px 12px;
+  }
+
+  .work-all .work-body h3 {
+    font-size: 0.9375rem;
+  }
+
+  .work-all .work-body p {
+    margin: 2px 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .work-all .work-tags {
+    display: none;
+  }
+}
+
+@media (min-width: 680px) {
+  .work-all {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-dot {
+    transition: none;
+  }
+}

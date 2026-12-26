@@ -1,0 +1,590 @@
+.services {
+  position: relative;
+  padding: var(--section-gap) 24px;
+  overflow-x: clip;
+  text-align: center;
+}
+
+.services h2 {
+  margin: 0;
+  font-size: clamp(1.625rem, 3.6vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.services-fan {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  max-width: 400px;
+  margin: 40px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services-fan > li {
+  position: relative;
+}
+
+/* ---------- Card shells ---------- */
+
+/* Tilted text only stays sharp if the browser draws it straight to the page.
+   Clipping, backdrop-filter or a running animation on the card would make it
+   rotate a flat bitmap of the text instead, so none of those are used here. */
+.spotlight-card.service-card {
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px;
+  border-radius: 24px;
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1),
+    box-shadow 0.55s;
+}
+
+.service-copy {
+  padding: 26px 14px 24px;
+}
+
+.service-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.service-copy p,
+.service-panel p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* ---------- Scenes ---------- */
+
+.preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 212px;
+  margin-top: auto;
+  padding: 18px;
+  overflow: hidden;
+  border-radius: 16px;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.bubble,
+.preview-status,
+.dashboard,
+.ask-bar,
+.ask-page,
+.browser {
+  background: white;
+  box-shadow:
+    0 0 0 1px rgb(11 11 12 / 0.05),
+    0 8px 22px -10px rgb(55 33 21 / 0.22);
+}
+
+.preview-chat {
+  gap: 7px;
+  justify-content: center;
+}
+
+.bubble {
+  padding: 6px 12px;
+  border-radius: 16px;
+}
+
+.bubble-in {
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+}
+
+.bubble-out {
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  background: var(--ink);
+  color: white;
+}
+
+.preview-status {
+  align-self: center;
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.preview-status::before {
+  content: '✓';
+  margin-right: 5px;
+  color: #d43d05;
+}
+
+.preview-dashboard {
+  padding: 20px 16px 0;
+}
+
+.dashboard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 12px 14px 10px;
+  border-radius: 12px 12px 0 0;
+  color: var(--ink);
+}
+
+.dashboard-head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dashboard-head span:first-child {
+  font-weight: 600;
+}
+
+.dashboard-head span:last-child,
+.dashboard-bar span {
+  color: var(--muted);
+}
+
+.dashboard-bars {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.dashboard-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  /* Definite height, so the bars' percentages resolve. */
+  height: 140px;
+  font-size: 0.75rem;
+}
+
+.dashboard-bar i {
+  min-height: 0;
+  border-radius: 7px;
+  background: #ffe2d5;
+}
+
+.dashboard-bar:last-child i {
+  background: linear-gradient(#ff7a3f, #f04a0b);
+}
+
+.preview-ask {
+  padding: 18px 16px 0;
+  text-align: left;
+}
+
+.ask-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 8px 7px 14px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ask-bar i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+}
+
+.ask-bar i::after {
+  content: '↑';
+  color: white;
+  font-style: normal;
+}
+
+.ask-result {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 116px 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+/* A page that runs off the bottom of the scene, like the browser window. */
+.ask-page {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 10px 0;
+  border-radius: 10px 10px 0 0;
+}
+
+.ask-page span {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+}
+
+.ask-page i {
+  flex: none;
+  height: 5px;
+  border-radius: 3px;
+  background: #e9e6e3;
+}
+
+.ask-page i:nth-of-type(2n) {
+  width: 78%;
+}
+
+.ask-page mark {
+  margin: 0 -4px;
+  padding: 3px 4px;
+  border-radius: 5px;
+  background: #ffd3bd;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ask-answer {
+  align-self: center;
+  padding-bottom: 14px;
+}
+
+.ask-answer strong {
+  display: block;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.ask-answer span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.preview-web {
+  padding: 20px 16px 0;
+}
+
+.browser {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-radius: 12px 12px 0 0;
+  color: var(--ink);
+  text-align: left;
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #eeecea;
+}
+
+.browser-bar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d9d6d3;
+}
+
+.browser-bar span {
+  flex: 1;
+  margin: 0 22px 0 4px;
+  border-radius: 6px;
+  background: #f4f2f0;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.browser-hero {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 92px;
+  align-items: center;
+  padding: 0 8px 0 14px;
+}
+
+.browser-hero strong {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.browser-cta {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.browser-stage {
+  display: grid;
+  place-items: center;
+  height: 92px;
+  background: radial-gradient(50% 14% at 50% 88%, rgb(120 40 10 / 0.35), transparent);
+  perspective: 500px;
+}
+
+.browser-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 0 10px;
+}
+
+.browser-tiles i {
+  height: 26px;
+  border-radius: 7px 7px 0 0;
+  background: #f4f2f0;
+}
+
+.browser-tiles i:first-child {
+  background: #ffe2d5;
+}
+
+.cube {
+  --size: 46px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform: rotateX(-24deg) rotateY(36deg);
+  transform-style: preserve-3d;
+  transition: transform 1.2s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.service-card:hover .cube {
+  transform: rotateX(-24deg) rotateY(216deg);
+}
+
+.cube i {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background: linear-gradient(#ff7a3f, #f04a0b);
+}
+
+.cube .cube-left,
+.cube .cube-right {
+  background: linear-gradient(#c93d08, #9c2c03);
+}
+
+.cube .cube-top {
+  background: linear-gradient(135deg, #ffd2ba, #ff9d6e);
+}
+
+.cube-front { transform: translateZ(calc(var(--size) / 2)); }
+.cube-back { transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
+.cube-left { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
+.cube-right { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+.cube-top { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+.cube-bottom { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2)); }
+
+/* ---------- Layout ---------- */
+
+/* Phones: slim rows that expand one at a time. */
+@media (max-width: 679.98px) {
+  .services-fan {
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  /* Shrinks each scene as a whole, so its parts keep their proportions. */
+  .preview {
+    zoom: 0.84;
+  }
+
+  .spotlight-card.service-card {
+    padding: 5px;
+    border-radius: 24px;
+  }
+
+  .service-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 19px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .service-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  /* A plus that turns into a minus. */
+  .service-toggle::after {
+    content: '';
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-left: 16px;
+    background:
+      linear-gradient(var(--accent) 0 0) center / 100% 2px no-repeat,
+      linear-gradient(var(--accent) 0 0) center / 2px 100% no-repeat;
+    transition: background-size 0.3s;
+  }
+
+  .service-toggle[aria-expanded='true']::after {
+    background-size:
+      100% 2px,
+      2px 0;
+  }
+
+  .service-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.36s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+
+  .service-panel:not([inert]) {
+    grid-template-rows: 1fr;
+  }
+
+  .service-panel > div {
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 19px;
+  }
+
+  .service-panel p {
+    margin: 0;
+    padding: 0 14px 14px;
+    font-size: 0.875rem;
+    text-align: left;
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 679.98px) and (prefers-reduced-motion: reduce) {
+  .service-panel,
+  .service-toggle::after {
+    transition: none;
+  }
+}
+
+@media (min-width: 680px) {
+  .services-fan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 680px) and (max-width: 1179.98px) {
+  .services-fan {
+    gap: 14px;
+  }
+
+  .service-copy {
+    padding: 20px 12px 18px;
+  }
+
+  .service-card h3 {
+    font-size: 1.125rem;
+  }
+
+  .service-copy p {
+    margin-top: 6px;
+    font-size: 0.875rem;
+  }
+
+  .preview {
+    zoom: 0.88;
+  }
+}
+
+/* A hand of cards. The list item holds the pose and the card straightens
+   inside it on hover, so the hover area never moves under the cursor. */
+@media (min-width: 1180px) {
+  /* The tilted cards hang about 32px below their row. */
+  .services {
+    padding-bottom: calc(var(--section-gap) + 32px);
+  }
+
+  .services-fan {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    max-width: min(1120px, 100% - 56px);
+    margin-top: 72px;
+  }
+
+  .services-fan > li {
+    margin: 0 3px;
+    translate: 0 var(--drop);
+    rotate: var(--tilt);
+  }
+
+  .services-fan > li:nth-child(1) { --tilt: -4deg; --drop: 16px; --gather: 145%; }
+  .services-fan > li:nth-child(2) { --tilt: -1.4deg; --drop: 0px; --gather: 48%; z-index: 1; }
+  .services-fan > li:nth-child(3) { --tilt: 1.4deg; --drop: 0px; --gather: -48%; z-index: 2; }
+  .services-fan > li:nth-child(4) { --tilt: 4deg; --drop: 16px; --gather: -145%; z-index: 1; }
+
+  .services-fan > li:hover {
+    z-index: 3;
+  }
+
+  .services-fan > li:hover .service-card {
+    transform: translateY(-14px) rotate(calc(var(--tilt) * -1)) scale(1.03);
+  }
+
+  /* The deck starts gathered and fans open when it comes into view. */
+  @media (prefers-reduced-motion: no-preference) {
+    .services-fan > li {
+      transition:
+        translate 1s cubic-bezier(0.2, 0.9, 0.25, 1),
+        rotate 1s cubic-bezier(0.2, 0.9, 0.25, 1);
+    }
+
+    .services-fan:not(.is-open) > li {
+      translate: var(--gather) 60px;
+      rotate: 0deg;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card.service-card,
+  .cube {
+    transition: none;
+  }
+}

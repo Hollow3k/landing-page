@@ -1,0 +1,227 @@
+.models {
+  padding: 0 24px var(--section-gap);
+  scroll-margin-top: 80px;
+  text-align: center;
+}
+
+.models h2 {
+  margin: 0;
+  font-size: clamp(1.625rem, 3.6vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* Small screens: a sideways swipe, with the next card peeking in. */
+.models-row {
+  display: flex;
+  gap: 12px;
+  /* The extra space below keeps the card shadows from being cut off. */
+  margin: 14px -24px -64px;
+  padding: 14px 24px 64px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding: 0 24px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+  text-align: left;
+}
+
+.models-row::-webkit-scrollbar {
+  display: none;
+}
+
+.model {
+  position: relative;
+  display: flex;
+  flex: 0 0 min(84%, 310px);
+  flex-direction: column;
+  scroll-snap-align: start;
+  --inset: 12px;
+  padding: 20px;
+  border-radius: 24px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgb(24 24 27 / 0.08), 0 18px 40px -20px rgb(24 24 27 / 0.16);
+}
+
+.model-popular {
+  box-shadow: 0 0 0 1px #ffad88, 0 18px 40px -20px rgb(255 87 22 / 0.23);
+}
+
+.model-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- Object ---------- */
+
+.model-stage {
+  margin: calc(-1 * var(--inset)) calc(-1 * var(--inset)) 6px;
+  border-radius: 16px;
+  padding: 12px 0;
+}
+
+.model-art {
+  display: block;
+  width: 100%;
+  height: clamp(116px, 14vw, 166px);
+  overflow: visible;
+}
+
+.art-guide,
+.art-arrow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art-guide {
+  stroke-width: 1.25;
+  stroke-dasharray: 2 5;
+}
+
+.art-arrow {
+  stroke-width: 3;
+}
+
+.model-art > [class] {
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 0.4s;
+}
+
+.model:hover .art-drop {
+  transform: translateY(42px);
+}
+
+.model:hover .art-guide {
+  opacity: 0;
+}
+
+.model:hover .art-low {
+  transform: translateY(5px);
+}
+
+.model:hover .art-high {
+  transform: translateY(-8px);
+}
+
+.model:hover .art-add {
+  transform: translateY(24px);
+}
+
+.model:hover .art-arrow {
+  transform: translateY(-8px);
+}
+
+/* ---------- Text ---------- */
+
+.model h3 {
+  margin: 10px 0 0;
+  font-size: 1.0625rem;
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+
+.model-text {
+  /* Room for two lines, so the rows line up across cards. */
+  min-height: 2.9em;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.model-details {
+  margin: 10px 0 16px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.model-details li:not(.model-timeline) {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding-block: 6px;
+}
+
+.model-details li:not(.model-timeline)::before {
+  content: '✓';
+  font-weight: 600;
+  color: #db4409;
+}
+
+.model-timeline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.model-timeline span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.model .button {
+  min-height: 44px;
+  margin-top: auto;
+}
+
+@media (min-width: 860px) {
+  .models-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: var(--column);
+    margin: 52px auto 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .model {
+    --inset: 16px;
+    padding: 24px;
+  }
+
+  .model-details {
+    margin: 14px 0 20px;
+  }
+
+  .model-timeline {
+    padding-top: 9px;
+  }
+
+  .model h3 {
+    margin-top: 20px;
+    font-size: 1.1875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .model-art > [class] {
+    transition: none;
+  }
+}

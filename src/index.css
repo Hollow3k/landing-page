@@ -1,0 +1,273 @@
+:root {
+  --ink: #0b0b0c;
+  --accent: #ff5716;
+  --paper: #fafafa;
+  --muted: #5f5f66;
+  --line: #e4e4e6;
+
+  /* Width of the navbar and centred content. */
+  --column: 960px;
+  /* The space between one section and the next. */
+  --section-gap: clamp(104px, 13vw, 176px);
+
+  font-family: 'Inter Tight Variable', system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Keeps section headings clear of the fixed navbar. */
+html {
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Sections take focus when a link scrolls to them; they need no outline. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.navbar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(var(--column), 100% - 24px);
+  padding: 8px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 999px;
+  background: linear-gradient(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.42));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 0 0 1px rgb(11 11 12 / 0.05),
+    0 10px 30px -12px rgb(11 11 12 / 0.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .navbar {
+    background: #fff;
+  }
+}
+
+.navbar-home {
+  font-size: 0.9375rem;
+  font-weight: 550;
+  justify-self: start;
+  margin-left: 14px;
+}
+
+.navbar-home:hover {
+  color: var(--accent);
+}
+
+.navbar-links {
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.navbar-links a:hover {
+  color: var(--accent);
+}
+
+.navbar-cta {
+  justify-self: end;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.button-primary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.button-primary:hover {
+  background: #2c2c30;
+}
+
+.button-secondary {
+  background: rgb(255 255 255 / 0.6);
+  border-color: rgb(11 11 12 / 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.button-secondary:hover {
+  background: #fff;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: max(100svh, 640px);
+  padding: clamp(120px, 19svh, 220px) 24px 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Mountains made of characters. They react to the pointer across the hero. */
+.hero-mountains {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+}
+
+/* On load, each line rises into place in turn, once the font is ready. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal:not(.is-in) {
+    opacity: 0;
+  }
+
+  .reveal.is-in {
+    animation: hero-rise 820ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  .hero-mountains.is-in {
+    animation: hero-fade 1200ms ease-out backwards;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+.hero-content h1 span {
+  display: block;
+}
+
+.hero-content h1 {
+  max-width: 17ch;
+  margin: 0 auto;
+  font-size: clamp(1.75rem, min(5vw, 8svh), 3.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hero-content p {
+  max-width: 50ch;
+  margin: 18px auto 0;
+  color: #48484e;
+  font-size: clamp(0.9375rem, 1.4vw, 1.125rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+@media (max-width: 720px) {
+  .navbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .navbar nav {
+    display: none;
+  }
+
+  .navbar {
+    padding: 6px;
+  }
+
+  .navbar-cta {
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 0.8125rem;
+  }
+
+  /* Shorter than the screen, so the next section shows. */
+  .hero {
+    min-height: max(82svh, 520px);
+    padding-top: clamp(104px, 16svh, 150px);
+  }
+
+  .hero-actions {
+    margin-top: 22px;
+  }
+}
+
+.ascii-panel {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(90% 100% at 50% 100%, #ffdac5, transparent), #faf9f8;
+}
+
+/* A faint field of characters ties the miniatures to the landscape canvases. */
+.ascii-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='%23c66131' font-family='monospace' font-size='9'%3E%3Ctext x='0' y='8'%3E%2B . : .%3C/text%3E%3Ctext x='0' y='20'%3E. x . %2B%3C/text%3E%3Ctext x='0' y='32'%3E: . %2B .%3C/text%3E%3C/svg%3E");
+  opacity: 0.28;
+  mask-image: linear-gradient(transparent, black 75%);
+}
